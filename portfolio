@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pankaj Yadav | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Playfair+Display:wght@700&display=swap');
+        
+        :root {
+            --primary: #500a00; /* Deep Maroon */
+            --bg-light: #fcf8f5; /* Off-White */
+            --text-main: #fcf8f5;
+            --accent: #fcf8f5;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: var(--primary);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        #fluid-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        .glass-nav {
+            background: rgba(80, 10, 0, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(252, 248, 245, 0.1);
+        }
+
+        .skill-tag {
+            transition: all 0.3s ease;
+            background: rgba(252, 248, 245, 0.05);
+            border: 1px solid rgba(252, 248, 245, 0.2);
+            color: #fcf8f5;
+        }
+
+        .skill-tag:hover {
+            background-color: var(--bg-light);
+            color: var(--primary);
+            transform: translateY(-2px);
+            border-color: var(--bg-light);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--bg-light);
+            margin-top: 8px;
+        }
+
+        .card-bg {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(252, 248, 245, 0.1);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #3d0800;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fcf8f5;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-[#500a00]">
+
+    <!-- Fluid Simulation Background -->
+    <canvas id="fluid-canvas"></canvas>
+
+    <div class="content-wrapper">
+        <!-- Navigation -->
+        <nav class="fixed w-full z-50 glass-nav">
+            <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+                <div class="text-2xl font-bold tracking-tighter text-[#fcf8f5] uppercase">Pankaj</div>
+                <div class="hidden md:flex space-x-8 font-medium text-sm uppercase tracking-widest">
+                    <a href="#about" class="text-gray-300 hover:text-[#fcf8f5] transition">About</a>
+                    <a href="#experience" class="text-gray-300 hover:text-[#fcf8f5] transition">Experience</a>
+                    <a href="#expertise" class="text-gray-300 hover:text-[#fcf8f5] transition">Expertise</a>
+                    <a href="#contact" class="text-gray-300 hover:text-[#fcf8f5] transition">Contact</a>
+                </div>
+                <button class="md:hidden text-2xl text-white" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="fixed inset-0 bg-[#500a00] z-[60] flex flex-col items-center justify-center space-y-8 text-2xl font-bold hidden text-[#fcf8f5]">
+            <button class="absolute top-6 right-6" onclick="toggleMenu()"><i class="fas fa-times"></i></button>
+            <a href="#about" onclick="toggleMenu()">About</a>
+            <a href="#experience" onclick="toggleMenu()">Experience</a>
+            <a href="#expertise" onclick="toggleMenu()">Expertise</a>
+            <a href="#contact" onclick="toggleMenu()">Contact</a>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="min-h-screen flex items-center justify-center pt-20 px-6 bg-transparent relative overflow-hidden">
+            <div class="max-w-5xl mx-auto text-center relative z-10">
+                <div class="inline-block border border-[#fcf8f5]/30 px-4 py-1 rounded-full mb-8">
+                    <span class="text-[#fcf8f5] font-semibold tracking-[0.3em] text-[10px] uppercase block">graphic designer • Video Editor • Cinematographer</span>
+                </div>
+                <h1 class="text-7xl md:text-9xl font-black mb-8 leading-none text-white uppercase tracking-tighter flex flex-col items-center">
+                    <span>Pankaj</span>
+                    <span class="text-[#fcf8f5] text-5xl md:text-7xl mt-2 tracking-widest opacity-90">Yadav</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-200 mb-12 max-w-2xl mx-auto leading-relaxed font-light">
+                    A talented and ambitious visual storyteller specializing in digital media, high-impact graphic design, and professional video editing.
+                </p>
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="#contact" class="bg-[#fcf8f5] text-[#500a00] px-10 py-5 rounded-full font-bold uppercase tracking-widest hover:bg-white transition shadow-[0_0_30px_rgba(252,248,245,0.2)]">Start a Project</a>
+                    <a href="#experience" class="border border-white/20 text-white px-10 py-5 rounded-full font-bold uppercase tracking-widest hover:bg-white hover:text-[#500a00] transition">Explore Journey</a>
+                </div>
+                
+                <div class="mt-24 grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-white/10 pt-12">
+                    <div>
+                        <p class="text-3xl font-bold text-[#fcf8f5]">5+</p>
+                        <p class="text-[10px] text-gray-300 uppercase tracking-widest mt-1">Media Houses</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold text-white">MA</p>
+                        <p class="text-[10px] text-gray-300 uppercase tracking-widest mt-1">Mass Communication</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold text-white">100+</p>
+                        <p class="text-[10px] text-gray-300 uppercase tracking-widest mt-1">Shorts Edited</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold text-white">Pro</p>
+                        <p class="text-[10px] text-gray-300 uppercase tracking-widest mt-1">Graphic Design</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About & Expertise -->
+        <section id="about" class="py-24 px-6 bg-[#3d0800]/80">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid md:grid-cols-3 gap-16">
+                    <div class="md:col-span-1">
+                        <h2 class="text-4xl font-bold mb-4 section-title text-white uppercase tracking-tight">Profile</h2>
+                        <p class="text-gray-300 leading-relaxed mb-6 italic">
+                            "Blending journalistic ethics with modern design to create content that doesn't just look good, but tells a story."
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3 text-gray-200">
+                                <i class="fas fa-graduation-cap text-[#fcf8f5] w-6"></i>
+                                <div>
+                                    <p class="font-bold text-sm">MA Mass Communication</p>
+                                    <p class="text-xs text-gray-400">MGKVP Varanasi</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3 text-gray-200">
+                                <i class="fas fa-map-marker-alt text-[#fcf8f5] w-6"></i>
+                                <p class="text-sm">Varanasi, Uttar Pradesh</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <h2 class="text-4xl font-bold mb-8 section-title text-white uppercase tracking-tight">Core Expertise</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="card-bg p-8 hover:border-[#fcf8f5]/50 transition group">
+                                <i class="fas fa-pen-nib text-3xl text-[#fcf8f5] mb-4 group-hover:scale-110 transition"></i>
+                                <h3 class="text-xl font-bold mb-2 text-white">Graphic Designing</h3>
+                                <p class="text-gray-300 text-sm">Vector identity and raster manipulation using Corel Draw and Photoshop.</p>
+                            </div>
+                            <div class="card-bg p-8 hover:border-[#fcf8f5]/50 transition group">
+                                <i class="fas fa-video text-3xl text-[#fcf8f5] mb-4 group-hover:scale-110 transition"></i>
+                                <h3 class="text-xl font-bold mb-2 text-white">Video Editing</h3>
+                                <p class="text-gray-300 text-sm">Specialist in vertical short-form content and news storytelling in Premiere Pro.</p>
+                            </div>
+                            <div class="card-bg p-8 hover:border-[#fcf8f5]/50 transition group">
+                                <i class="fas fa-share-alt text-3xl text-[#fcf8f5] mb-4 group-hover:scale-110 transition"></i>
+                                <h3 class="text-xl font-bold mb-2 text-white">Social Media Manager</h3>
+                                <p class="text-gray-300 text-sm">Platform-specific content planning and community growth strategies.</p>
+                            </div>
+                            <div class="card-bg p-8 hover:border-[#fcf8f5]/50 transition group">
+                                <i class="fas fa-camera text-3xl text-[#fcf8f5] mb-4 group-hover:scale-110 transition"></i>
+                                <h3 class="text-xl font-bold mb-2 text-white">Photography</h3>
+                                <p class="text-gray-300 text-sm">Professional news photography and digital imaging for media portals.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Timeline -->
+        <section id="experience" class="py-24 px-6 bg-[#500a00]/80">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold mb-16 text-center section-title mx-auto w-fit text-white uppercase tracking-tight">Professional Journey</h2>
+                
+                <div class="space-y-12 relative before:content-[''] before:absolute before:left-0 md:before:left-1/2 before:w-px before:h-full before:bg-[#fcf8f5]/10">
+                    
+                    <!-- Dalimss News -->
+                    <div class="relative flex flex-col md:flex-row items-center">
+                        <div class="flex-1 md:text-right md:pr-12 pb-8 md:pb-0">
+                            <span class="text-[#fcf8f5] font-bold uppercase text-xs tracking-widest opacity-80">Currently Working</span>
+                            <h3 class="text-2xl font-bold mt-1 text-white">Dalimss News</h3>
+                            <p class="text-gray-300 font-medium">Graphics Designer cum Video Editor</p>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-4 h-4 bg-[#fcf8f5] rounded-full border-4 border-[#500a00] transform -translate-x-1/2 z-10 shadow-[0_0_15px_rgba(252,248,245,0.5)]"></div>
+                        <div class="flex-1 md:pl-12"></div>
+                    </div>
+
+                    <!-- Dainik Bhaskar -->
+                    <div class="relative flex flex-col md:flex-row items-center">
+                        <div class="flex-1 md:text-right md:pr-12"></div>
+                        <div class="absolute left-0 md:left-1/2 w-4 h-4 bg-zinc-500 rounded-full border-4 border-[#500a00] transform -translate-x-1/2 z-10"></div>
+                        <div class="flex-1 md:pl-12 pb-8 md:pb-0">
+                            <span class="text-[#fcf8f5] font-bold uppercase text-xs tracking-widest opacity-60">Intern</span>
+                            <h3 class="text-2xl font-bold mt-1 text-white">Dainik Bhaskar</h3>
+                            <p class="text-gray-300 font-medium">Video Editor Intern (Stringer)</p>
+                        </div>
+                    </div>
+
+                    <!-- News Rastra -->
+                    <div class="relative flex flex-col md:flex-row items-center">
+                        <div class="flex-1 md:text-right md:pr-12 pb-8 md:pb-0">
+                            <span class="text-[#fcf8f5] font-bold uppercase text-xs tracking-widest opacity-60">Full Time</span>
+                            <h3 class="text-2xl font-bold mt-1 text-white">News Rastra</h3>
+                            <p class="text-gray-300 font-medium">Social Media Manager & Video Editor</p>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-4 h-4 bg-zinc-500 rounded-full border-4 border-[#500a00] transform -translate-x-1/2 z-10"></div>
+                        <div class="flex-1 md:pl-12"></div>
+                    </div>
+
+                    <!-- Benaras Global Times -->
+                    <div class="relative flex flex-col md:flex-row items-center">
+                        <div class="flex-1 md:text-right md:pr-12"></div>
+                        <div class="absolute left-0 md:left-1/2 w-4 h-4 bg-zinc-500 rounded-full border-4 border-[#500a00] transform -translate-x-1/2 z-10"></div>
+                        <div class="flex-1 md:pl-12 pb-8 md:pb-0">
+                            <span class="text-[#fcf8f5] font-bold uppercase text-xs tracking-widest opacity-60">Full Time</span>
+                            <h3 class="text-2xl font-bold mt-1 text-white">Benaras Global Times</h3>
+                            <p class="text-gray-300 font-medium">Graphic Designer & Shorts Editor</p>
+                        </div>
+                    </div>
+
+                    <!-- Live VNS -->
+                    <div class="relative flex flex-col md:flex-row items-center">
+                        <div class="flex-1 md:text-right md:pr-12 pb-8 md:pb-0">
+                            <span class="text-[#fcf8f5] font-bold uppercase text-xs tracking-widest opacity-60">Full Time</span>
+                            <h3 class="text-2xl font-bold mt-1 text-white">Live VNS</h3>
+                            <p class="text-gray-300 font-medium">Short Form Content Creator</p>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-4 h-4 bg-zinc-500 rounded-full border-4 border-[#500a00] transform -translate-x-1/2 z-10"></div>
+                        <div class="flex-1 md:pl-12"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="expertise" class="py-24 px-6 bg-[#3d0800]/80">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold mb-4 text-white uppercase tracking-tight">Technical Toolkit</h2>
+                    <p class="text-gray-400">Industry standard software proficiency.</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <span class="skill-tag px-8 py-4 rounded-full font-bold uppercase text-xs tracking-[0.2em]">Adobe Premiere Pro</span>
+                    <span class="skill-tag px-8 py-4 rounded-full font-bold uppercase text-xs tracking-[0.2em]">Corel Draw</span>
+                    <span class="skill-tag px-8 py-4 rounded-full font-bold uppercase text-xs tracking-[0.2em]">Adobe Photoshop</span>
+                    <span class="skill-tag px-8 py-4 rounded-full font-bold uppercase text-xs tracking-[0.2em]">Canva Pro</span>
+                    <span class="skill-tag px-8 py-4 rounded-full font-bold uppercase text-xs tracking-[0.2em]">SEO & SEM</span>
+                    <span class="skill-tag px-8 py-4 rounded-full font-bold uppercase text-xs tracking-[0.2em]">Meta Business Suite</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 px-6 bg-[#500a00]/80">
+            <div class="max-w-5xl mx-auto bg-white/5 rounded-[2rem] p-8 md:p-16 shadow-2xl border border-white/5 flex flex-col md:flex-row gap-12">
+                <div class="flex-1">
+                    <h2 class="text-5xl font-bold mb-6 text-white uppercase tracking-tight">Let's Connect</h2>
+                    <p class="text-gray-300 mb-8 text-lg">Currently available for high-level creative collaborations and full-time media positions.</p>
+                    <div class="space-y-6">
+                        <a href="mailto:benaarasiya@gmail.com" class="flex items-center space-x-5 group">
+                            <div class="w-14 h-14 bg-[#500a00] border border-white/10 rounded-2xl flex items-center justify-center group-hover:bg-[#fcf8f5] group-hover:text-[#500a00] transition-all">
+                                <i class="fas fa-envelope text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-gray-400 uppercase font-black tracking-widest">Direct Mail</p>
+                                <p class="font-bold text-white text-lg">benaarasiya@gmail.com</p>
+                            </div>
+                        </a>
+                        <a href="tel:+919795614471" class="flex items-center space-x-5 group">
+                            <div class="w-14 h-14 bg-[#500a00] border border-white/10 rounded-2xl flex items-center justify-center group-hover:bg-[#fcf8f5] group-hover:text-[#500a00] transition-all">
+                                <i class="fas fa-phone text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-gray-400 uppercase font-black tracking-widest">WhatsApp / Call</p>
+                                <p class="font-bold text-white text-lg">+91 9795614471</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <form class="flex-1 space-y-4" onsubmit="event.preventDefault();">
+                    <input type="text" placeholder="Your Name" class="w-full bg-black/20 text-white px-6 py-5 rounded-2xl border border-white/10 focus:outline-none focus:border-[#fcf8f5] transition">
+                    <textarea placeholder="Tell me about your vision" rows="4" class="w-full bg-black/20 text-white px-6 py-5 rounded-2xl border border-white/10 focus:outline-none focus:border-[#fcf8f5] transition"></textarea>
+                    <button class="w-full bg-[#fcf8f5] text-[#500a00] py-5 rounded-2xl font-black uppercase tracking-widest hover:bg-white transition-all">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-12 border-t border-white/5 bg-[#3d0800]">
+            <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-[10px] uppercase tracking-[0.3em]">© 2025 Pankaj Yadav • Visual Identity Designer</p>
+                <div class="flex space-x-10 mt-6 md:mt-0">
+                    <a href="https://www.linkedin.com/in/pankajjyadav/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#fcf8f5] transition text-sm uppercase font-bold tracking-widest">LinkedIn</a>
+                    <a href="https://www.instagram.com/benaarasiya/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#fcf8f5] transition text-sm uppercase font-bold tracking-widest">Instagram</a>
+                    <a href="#" class="text-gray-400 hover:text-[#fcf8f5] transition text-sm uppercase font-bold tracking-widest">Behance</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        const canvas = document.getElementById('fluid-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const pointer = { x: 0, y: 0, dx: 0, dy: 0 };
+        window.addEventListener('mousemove', e => {
+            pointer.dx = (e.clientX - pointer.x) * 5.0;
+            pointer.dy = (e.clientY - pointer.y) * 5.0;
+            pointer.x = e.clientX;
+            pointer.y = e.clientY;
+        });
+
+        let particles = [];
+        const particleCount = 350;
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 1.5;
+                this.vy = (Math.random() - 0.5) * 1.5;
+                this.life = Math.random() * 0.5 + 0.5;
+            }
+            update() {
+                let dx = pointer.x - this.x;
+                let dy = pointer.y - this.y;
+                let dist = Math.sqrt(dx*dx + dy*dy);
+                if (dist < 250) {
+                    let force = (1 - dist/250) * 0.5;
+                    this.vx += pointer.dx * force * 0.08;
+                    this.vy += pointer.dy * force * 0.08;
+                }
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vx *= 0.97;
+                this.vy *= 0.97;
+                this.life -= 0.004;
+                if (this.life <= 0 || this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+                    this.reset();
+                }
+            }
+        }
+
+        for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+
+        function render() {
+            ctx.fillStyle = 'rgba(80, 10, 0, 0.2)'; 
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.beginPath();
+            particles.forEach(p => {
+                p.update();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(p.x - p.vx * 4, p.y - p.vy * 4);
+            });
+            ctx.strokeStyle = '#fcf8f5';
+            ctx.lineWidth = 1.2;
+            ctx.globalAlpha = 0.3;
+            ctx.stroke();
+            
+            requestAnimationFrame(render);
+        }
+        
+        window.onload = render;
+    </script>
+</body>
+</html>
